@@ -1,0 +1,137 @@
+{
+ "title": "The town that pays you",
+ "voice": "am_adam",
+ "speed": 1.4,
+ "rate": 1.0,
+ "end": 2.4,
+ "lines": [
+  {
+   "scene": "rule",
+   "say": "In this town, you get paid every time someone looks at you.",
+   "pause": 0.16
+  },
+  {
+   "scene": "rule",
+   "say": "One look, one coin.",
+   "pause": 0.35
+  },
+  {
+   "scene": "mayor",
+   "say": "Our mayor wears a pineapple on his head.",
+   "pause": 0.2
+  },
+  {
+   "scene": "mayor",
+   "say": "He's a millionaire.",
+   "pause": 0.65
+  },
+  {
+   "scene": "roof",
+   "say": "My neighbor fell off her roof.",
+   "pause": 0.45
+  },
+  {
+   "scene": "roof",
+   "say": "Twice.",
+   "pause": 0.55
+  },
+  {
+   "scene": "roof",
+   "say": "On purpose.",
+   "pause": 0.7
+  },
+  {
+   "scene": "zero",
+   "say": "And me?",
+   "pause": 0.25
+  },
+  {
+   "scene": "zero",
+   "say": "Nobody looks at me.",
+   "pause": 0.3
+  },
+  {
+   "scene": "zero",
+   "say": "Zero coins.",
+   "pause": 1.0
+  },
+  {
+   "scene": "orange",
+   "say": "On Monday I painted myself orange.",
+   "pause": 0.35
+  },
+  {
+   "scene": "orange",
+   "say": "Nothing.",
+   "pause": 0.75
+  },
+  {
+   "scene": "goat",
+   "say": "On Tuesday I brought a goat.",
+   "pause": 0.25
+  },
+  {
+   "scene": "goat",
+   "say": "Everyone looked at the goat.",
+   "pause": 0.85
+  },
+  {
+   "scene": "goathouse",
+   "say": "The goat bought a house.",
+   "pause": 1.3
+  },
+  {
+   "scene": "bench",
+   "say": "So I went to sit with my grandma.",
+   "pause": 0.35
+  },
+  {
+   "scene": "bench",
+   "say": "She's blind.",
+   "pause": 0.5
+  },
+  {
+   "scene": "bench",
+   "say": "She's never paid anybody a single coin.",
+   "pause": 0.8
+  },
+  {
+   "scene": "there",
+   "say": "But when I sat down, she smiled, and said...",
+   "pause": 0.55,
+   "read": "But when I sat down, she smiled, and said,"
+  },
+  {
+   "scene": "there",
+   "say": "There you are.",
+   "pause": 1.3,
+   "voice": "bf_emma",
+   "speed": 0.92,
+   "rate": 0.85
+  },
+  {
+   "scene": "coin",
+   "say": "One coin.",
+   "pause": 0.75
+  },
+  {
+   "scene": "coin",
+   "say": "The mayor's got a million.",
+   "pause": 0.3
+  },
+  {
+   "scene": "coin",
+   "say": "I've got one.",
+   "pause": 0.55
+  },
+  {
+   "scene": "coin",
+   "say": "And I'm not trading.",
+   "pause": 0.4
+  }
+ ],
+ "quiet": [
+  "bench",
+  "coin"
+ ]
+}

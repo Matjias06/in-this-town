@@ -1,0 +1,5 @@
+node_modules/
+.venv/
+voice/models/
+out/
+.DS_Store

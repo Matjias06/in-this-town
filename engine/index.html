@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><style>@font-face{font-family:Tight;src:url(fonts/InterTight-800.woff2);font-weight:800}body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import {THREE} from './kit.js';import {LOOKS,sky} from './town.js';import {camera} from './motion.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q=new URLSearchParams(location.search);await document.fonts.load('800 40px Tight');const film=await import(q.get('film')||'./film.js');
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;R.autoClear=true;
+const env=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture,O=document.createElement('canvas'),X=O.getContext('2d');document.body.append(O);let cur;
+const free=()=>{if(!cur)return;cur.C.passes.forEach(p=>p.dispose?.());cur.C.renderTarget1.dispose();cur.C.renderTarget2.dispose();cur.sun.shadow.map?.dispose();cur=null};
+/* open(scene name, width, height, sharpness, {d,words,at}) builds the scene once. draw(t) renders one moment of it */
+window.openShot=(name,W,H,ss,k={})=>{free();const d=film.SHOTS[name];if(!d)throw Error('no scene called '+name+' in film.js');R.setPixelRatio(ss);R.setSize(W,H);O.width=W;O.height=H;const s=new THREE.Scene(),L=LOOKS[d.look||'sunset'];s.environment=env;s.environmentIntensity=.2;sky(s,L);s.add(new THREE.HemisphereLight(...L.hemi));
+ const sun=new THREE.DirectionalLight(L.sun,L.sunI);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);const o=sun.shadow.camera;o.left=o.bottom=-32;o.right=o.top=32;o.far=140;sun.shadow.bias=-.0004;sun.shadow.normalBias=.04;sun.shadow.radius=5;const fillI=d.fill??(L.neon?.9:L.snow?.7:L===LOOKS.day?.5:1.05),fill=new THREE.DirectionalLight('#FFE9DA',fillI);s.add(sun,sun.target,fill,fill.target);
+ const words=k.words||[],SF=[],nm=w=>w.toLowerCase().replace(/[^a-z0-9']/g,'');const K={d:k.d||d.len||3,words,at:k.at,env:{sun,sunI:L.sunI,fill,fillI,exp:x=>R.toneMappingExposure=L.exp*x},sfx:(n,t,v=1)=>SF.push([n,t,v]),
+  w:(w,n=1)=>{const h=words.filter(x=>nm(x.w)===nm(w))[n-1];if(h)return h.s;if(words.length)console.error('LOG the word "'+w+'" is not said in scene '+name);return K.d*.4}};
+ R.toneMappingExposure=L.exp;const cam=new THREE.PerspectiveCamera(40,W/H,.1,400);let camF;const up=d.make(s,L,{...K,cam:f=>camF=f});
+ const C=new EffectComposer(R,new THREE.WebGLRenderTarget(W*ss,H*ss,{type:THREE.HalfFloatType,samples:4}));C.setPixelRatio(ss);C.setSize(W,H);C.addPass(new RenderPass(s,cam));const g=new GTAOPass(s,cam,W,H);g.updateGtaoMaterial({radius:.9,distanceExponent:1.4,thickness:1.2,scale:1.15});C.addPass(g);C.addPass(new UnrealBloomPass(new THREE.Vector2(W,H),L.neon?.5:.22,.6,.92));C.addPass(new OutputPass());
+ cur={C,s,cam,up,sun,fill,W,H,words,camV:W<H&&d.camV?camera(d.camV):null,L};return{len:K.d,sfx:SF}};
+/* captions: a few words at a time, the word being said is yellow */
+const chunks=ws=>{const r=[];let c=[];for(const w of ws){c.push(w);if(c.length>=3||/[.,?!]$/.test(w.w)||c.map(x=>x.w).join(' ').length>15){r.push(c);c=[]}}if(c.length)r.push(c);return r};
+const caps=(t,W,H,ws)=>{const c=chunks(ws).filter(c=>t>=c[0].s-.03).pop();if(!c||t>c.at(-1).e+.55)return;const f=W<H?W*.105:H*.098,y=W<H?H*.735:H*.885,k=Math.min(1,(t-c[0].s+.03)/.12),z=1+.18*(1-k)**2;X.save();X.translate(W/2,y);X.scale(z,z);X.font=`800 ${f}px Tight`;X.lineJoin='round';X.textBaseline='middle';const T=c.map(w=>w.w.toUpperCase().replace(/[.,]+$/,'')),sp=f*.24,ww=T.map(x=>X.measureText(x).width);let tot=ww.reduce((a,b)=>a+b,0)+sp*(T.length-1);const q=Math.min(1,W*.84/tot);X.scale(q,q);let x=-tot/2;
+ T.forEach((s,i)=>{X.lineWidth=f*.24;X.strokeStyle='#17151C';X.strokeText(s,x,0);x+=ww[i]+sp});x=-tot/2;T.forEach((s,i)=>{const on=t>=c[i].s-.02&&(i===c.length-1||t<c[i+1].s-.02);X.fillStyle=on?'#FFD23F':'#fff';X.fillText(s,x,0);x+=ww[i]+sp});X.restore()};
+window.draw=(t,o={})=>{const{C,s,cam,up,sun,fill,W,H,words,camV,L}=cur;let cf=null;const F=up;window.__cam=null;F(t);const v=(camV||(()=>window.__cam))(t);cam.position.set(...v.pos);cam.lookAt(...v.at);cam.fov=W<H&&!camV?Math.min(70,v.fov*1.35):v.fov;cam.updateProjectionMatrix();cam.layers.set(0);
+ // the light stays put while the camera moves, rounded so shadows do not crawl
+ const f=new THREE.Vector3(...v.at.map(x=>Math.round(x/4)*4));f.y=3;sun.position.set(...L.sunP).add(f);sun.target.position.copy(f);fill.position.copy(cam.position);fill.target.position.set(...v.at);
+ C.render();R.autoClear=false;R.setRenderTarget(null);cam.layers.set(1);R.render(s,cam);R.autoClear=true;X.drawImage(R.domElement,0,0,W,H);if(o.captions)caps(t,W,H,words)};
+window.jpg=async(q=.93)=>{const b=await new Promise(r=>O.toBlob(r,'image/jpeg',q));return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)})};
+window.ready=Object.keys(film.SHOTS);
+</script>
