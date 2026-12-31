@@ -26,4 +26,4 @@ If you use it exactly as it is, your video looks like everybody else's. Ask for 
 - `voice/` the free voice (Kokoro) and all sounds and music, made from code
 - `demo/` the story from the video
 
-Made by ZERO INPUT. MIT licence, see `LICENSE`. Not connected to Roblox Corporation.
+Made by ZERO INPUT. MIT licence, see `LICENSE` and `CREDITS.md`. Not connected to Roblox Corporation.

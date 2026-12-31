@@ -17,7 +17,7 @@ VP="$H/.venv/bin/python"; [ -d "$H/.venv/Scripts" ] && VP="$H/.venv/Scripts/pyth
 say "3/3 the free voices"
 get(){ # get <folder> <url>: only unpacks a complete download
   [ -e "$M/$1/$3" ] && { echo "$1 is already here"; return; }
-  mkdir -p "$M"; curl -fL --retry 3 --connect-timeout 20 -o "$M/dl.part" "$2"; tar -xjf "$M/dl.part" -C "$M"; rm -f "$M/dl.part"; }
+  mkdir -p "$M"; echo "downloading $1, this takes a few minutes"; curl -fsSL --retry 3 --connect-timeout 20 -o "$M/dl.part" "$2"; tar -xjf "$M/dl.part" -C "$M"; rm -f "$M/dl.part"; }
 get kokoro-multi-lang-v1_0 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2 model.onnx
 [ "${1:-}" = --exact ] && get sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2 tokens.txt
 say "Ready."
